@@ -12,15 +12,15 @@ source: https://github.com/liuyi0808/android-review
 
 ## 📦 Skills del conjunto
 
-| Skill | Nombre | Función |
-| --- | --- | --- |
-| [[Architecture]] | `architecture` | Revisar la estructura de una app Android y sus límites entre capas. |
-| [[Compose UI]] | `compose-ui` | Revisar interfaces Jetpack Compose y sus patrones de estado, efectos y accesibilidad. |
-| [[Kotlin Quality]] | `kotlin-quality` | Detectar problemas de corrección, seguridad de tipos y estilo idiomático en Kotlin. |
-| [[Performance]] | `performance` | Auditar rendimiento Android y priorizar causas con acciones concretas. |
-| [[Play Store]] | `play-store` | Revisar preparación y cumplimiento de Google Play antes de publicar. |
-| [[Privacy Audit]] | `privacy-audit` | Comparar lo que la aplicación recoge con lo que comunica su política y sus avisos. |
-| [[Security Audit]] | `security-audit` | Auditar la seguridad de Android usando las ocho áreas de OWASP MASVS v2.0. |
+| Skill              | Nombre           | Función                                                                               |
+| ------------------ | ---------------- | ------------------------------------------------------------------------------------- |
+| [[Architecture]]   | `architecture`   | Revisar la estructura de una app Android y sus límites entre capas.                   |
+| [[Compose UI]]     | `compose-ui`     | Revisar interfaces Jetpack Compose y sus patrones de estado, efectos y accesibilidad. |
+| [[Kotlin Quality]] | `kotlin-quality` | Detectar problemas de corrección, seguridad de tipos y estilo idiomático en Kotlin.   |
+| [[Performance]]    | `performance`    | Auditar rendimiento Android y priorizar causas con acciones concretas.                |
+| [[Play Store]]     | `play-store`     | Revisar preparación y cumplimiento de Google Play antes de publicar.                  |
+| [[Privacy Audit]]  | `privacy-audit`  | Comparar lo que la aplicación recoge con lo que comunica su política y sus avisos.    |
+| [[Security Audit]] | `security-audit` | Auditar la seguridad de Android usando las ocho áreas de OWASP MASVS v2.0.            |
 
 ## 🧭 Cómo elegir
 
