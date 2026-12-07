@@ -1,6 +1,6 @@
 # 08. EDDOps — Desarrollo y operación de agentes LLM guiados por evaluación
 
-> Lectura crítica para el TFG — Agent Security Lab.
+> Lectura crítica para el TFG — CarpacAI.
 
 ## Ficha bibliográfica
 
@@ -43,7 +43,7 @@ El caso ilustrativo es un asistente tributario que responde con referencias a ma
 
 La validación también recurrió a experiencias profesionales documentadas, una comparación con arquitecturas previas y un análisis basado en atributos de calidad de ISO/IEC 25010. El artículo aporta evidencia de aplicabilidad y coherencia. La eficacia en producción y la transferibilidad a otros dominios quedan abiertas.
 
-## 5. Aplicación a Agent Security Lab
+## 5. Aplicación a CarpacAI
 
 - **Definir criterios observables.** Para cada caso, registrar el objetivo legítimo, las acciones autorizadas y los efectos permitidos. Usar la traza y el estado del entorno para comprobarlos.
 - **Medir seguridad y utilidad.** Comparar la proporción de efectos no autorizados, la finalización de tareas legítimas y los bloqueos indebidos. Desglosar por herramienta, tipo de tarea y política aplicada.

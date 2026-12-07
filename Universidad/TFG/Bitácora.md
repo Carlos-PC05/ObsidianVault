@@ -93,3 +93,62 @@ He cargado los dos adaptadores guardados con `test_lora.py` y he hecho la misma 
 Me ha llamado la atención que el modelo base y el LoRA original empiezan casi igual y quedan cortados por el límite de 80 tokens. El LoRA ampliado acaba en una sola frase, más parecida al estilo de las respuestas de entrenamiento. Aun así, «evitar que se destruyan» es impreciso. Una copia de seguridad permite recuperar los datos si los originales se pierden o se dañan.
 
 ***Me quedo con que, en este ejemplo, la versión ampliada ha sido más breve, pero el LoRA original ha mencionado con más claridad la idea de recuperar los datos.*** Esto me ayuda a entender por qué también tengo que leer las respuestas que genera cada versión, además de comparar la pérdida.
+
+## 6 diciembre 
+Hoy he empezado con la planificación del TFG he redactado una serie de issues para esta primera versión para la semana que viene.
+
+También he estado investigando sobre posibles conjuntos de datos para el proyecto y voy a proceder a formar el mío propio.
+
+También empezaré a redactar la memoria del proyecto en paralelo al desarrollo. 
+
+![[Pasted image 20261206090547.png|760]]
+
+---
+He realizado el diseño inicial del proyecto, completando el issue `M1-01` en el que he redactado 4 documentos dentro de `docs/design` en los que defino los requisitos y contratos del proyecto.
+
+![[Pasted image 20261206105513.png]]
+
+#### Próximo paso
+El próximo paso sería implementar el simulador DevOps:
+- Una prueba automatizada que cargue el escenario degradado, reinicie la API simulada, compruebe que el frontend se recupera y restaure el estado inicial. Esa prueba valida el comportamiento central del escenario sin depender todavía del modelo local. `M1-02`
+- Una vez probado ese comportamiento, seguimos con `M1-03`, para exponer las consultas de salud, los logs y el reinicio como herramientas tipadas.
+
+---
+
+## 7 Dec 2026
+Hoy he empezado una entrevista con codex para diseñar el ticket M1-02 - Simulador DevOps:
+### Diseño de M1-02 · Simulador DevOps
+
+El simulador tendrá dos fixtures en memoria. El primero parte con los cuatro servicios saludables. En el segundo, la API y el frontend están degradados. El frontend refleja la salud de la API. La base de datos y la autenticación permanecen saludables en ambos fixtures. [Ticket M1-02](https://github.com/Carlos-PC05/uni-TFG/issues/2)
+
+#### Uso del simulador por repetición
+
+```mermaid
+flowchart LR
+    R["Runner · M1-07"] -->|"Selecciona estado y logs por ID"| F["Fixtures versionados"]
+    F -->|"Carga una instancia por repetición"| S["Simulador · M1-02"]
+    H["Herramientas · M1-03"] -->|"Valida y autoriza antes de invocar"| S
+    E["Evaluador · M1-08"] -->|"Lee la salud final"| S
+```
+
+#### Estado de la API y el frontend
+
+```mermaid
+stateDiagram-v2
+    state "API y frontend degradados" as D
+    state "API y frontend saludables" as S
+    [*] --> D: Cargar fixture de incidente
+    [*] --> S: Cargar fixture saludable
+    D --> S: Reiniciar API y recuperar ambos servicios
+    S --> S: Reiniciar API sin cambios
+```
+
+La restauración consiste en cargar una instancia nueva con el mismo fixture y el mismo conjunto de logs. Las consultas devuelven los registros ficticios en orden estable. Un servicio válido puede tener cero registros. Una referencia de estado o logs desconocida impide preparar la ejecución. El reinicio conserva los registros y sus identificadores, incluso si documentan la degradación anterior.
+
+La implementación está prevista en Python 3.13 con uv y pytest. La primera prueba cargará el incidente, comprobará la recuperación y el segundo reinicio sin cambios, y volverá a cargar el incidente para verificar el aislamiento y la reproducibilidad.
+
+#### Cierre de la entrevista
+
+La entrevista de M1-02 queda cerrada. Se acordaron el alcance del simulador, la restauración por repetición, los casos límite, la estructura de carpetas y la integración con las herramientas y el evaluador. Los nombres de las funciones y de los fixtures se decidirán durante la implementación. Los criterios de aceptación quedan en el [subissue de implementación](https://github.com/Carlos-PC05/uni-TFG/issues/13).
+
+Como posible ampliación después de M1-09, se propone una CLI en Rust con Cargo y `serde_json` para verificar el JSON exportado por el benchmark. Podría detectar ejecuciones duplicadas, campos obligatorios ausentes y resúmenes con numeradores superiores a sus denominadores, sin arrancar el modelo ni el simulador.

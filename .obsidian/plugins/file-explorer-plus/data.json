@@ -459,6 +459,20 @@
         "type": "FILES",
         "pattern": "Universidad/1er Cuatri/Sistemas/Apuntes/Pasted image 20261006175539.png",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261206090547.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261206105513.png",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [

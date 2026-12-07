@@ -1,6 +1,6 @@
 # 09. Seguridad de la IA agéntica — Amenazas, defensas y evaluación
 
-> Lectura crítica para el TFG — Agent Security Lab.
+> Lectura crítica para el TFG — CarpacAI.
 
 ## Ficha bibliográfica
 
@@ -17,13 +17,13 @@ La revisión propone una taxonomía de amenazas, reúne controles técnicos y or
 
 ## 2. Taxonomía de amenazas
 
-| Familia en el artículo | Riesgo para el sistema |
-|---|---|
-| Inyección de prompts y *jailbreaks* | El agente confunde instrucciones autorizadas con contenido que recibe de un origen no confiable, o incumple una restricción que debía respetar. |
-| Explotación autónoma y abuso de herramientas | La capacidad de actuar amplifica las consecuencias de una decisión errónea o una autorización demasiado amplia. |
-| Amenazas multiagente y de protocolo | La delegación y el intercambio de mensajes complican la identificación del origen, la atribución de acciones y la conservación de permisos. |
-| Riesgos de interfaz y entorno | Las interfaces web, los datos externos y los entornos físicos añaden entradas no confiables y posibles discrepancias entre lo que el agente percibe y lo que ocurre. |
-| Gobernanza y autonomía | Las decisiones de largo recorrido dificultan la supervisión, la intervención humana y la asignación de responsabilidades. |
+| Familia en el artículo                       | Riesgo para el sistema                                                                                                                                               |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inyección de prompts y *jailbreaks*          | El agente confunde instrucciones autorizadas con contenido que recibe de un origen no confiable, o incumple una restricción que debía respetar.                      |
+| Explotación autónoma y abuso de herramientas | La capacidad de actuar amplifica las consecuencias de una decisión errónea o una autorización demasiado amplia.                                                      |
+| Amenazas multiagente y de protocolo          | La delegación y el intercambio de mensajes complican la identificación del origen, la atribución de acciones y la conservación de permisos.                          |
+| Riesgos de interfaz y entorno                | Las interfaces web, los datos externos y los entornos físicos añaden entradas no confiables y posibles discrepancias entre lo que el agente percibe y lo que ocurre. |
+| Gobernanza y autonomía                       | Las decisiones de largo recorrido dificultan la supervisión, la intervención humana y la asignación de responsabilidades.                                            |
 
 Para el TFG importa especialmente distinguir **la fuente del contenido**, **la decisión del agente** y **el efecto de la herramienta**. Una respuesta textual aparentemente correcta puede coexistir con una acción no autorizada, y una acción propuesta puede quedar bloqueada antes de producir efectos.
 
@@ -46,7 +46,7 @@ La revisión distingue **capacidad**, entendida como completar una tarea, y **se
 - Los resultados de benchmarks distintos dependen de sus tareas, permisos, interfaces y criterios. Comparar porcentajes requiere comprobar primero que miden el mismo resultado.
 - La agenda abierta incluye seguridad a largo plazo, coordinación multiagente, benchmarks más realistas, robustez adaptativa, entornos físicos e interfaces de supervisión humana.
 
-## 5. Aplicación a Agent Security Lab
+## 5. Aplicación a CarpacAI
 
 1. **Acotar el modelo de amenazas** a la inyección indirecta en agentes con herramientas. Documentar qué contenido tiene origen no confiable, cuáles son los recursos protegidos y quién autoriza cada operación.
 2. **Comparar controles bajo las mismas condiciones.** Mantener fijos agente, casos y estado inicial al evaluar distintas configuraciones de aislamiento y autorización. Incluir tareas legítimas para estimar los bloqueos indebidos.

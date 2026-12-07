@@ -1,4 +1,4 @@
-### Agent Security Lab: Diseño y desarrollo de una herramienta CLI para la evaluación de seguridad de agentes LLM con acceso a herramientas
+### CarpacAI: Diseño y desarrollo de una herramienta CLI para la evaluación de seguridad de agentes LLM con acceso a herramientas
 
 **Titulación:** Grado en Ingeniería Informática  
 **Modalidad:** Proyecto de ingeniería de software con evaluación experimental  
@@ -13,7 +13,7 @@ Los avances recientes en inteligencia artificial generativa han impulsado el des
 
 Esta capacidad amplía considerablemente sus aplicaciones, pero también introduce nuevos riesgos de seguridad. Entre ellos destaca la **inyección indirecta de prompts**, una técnica mediante la cual un atacante introduce instrucciones maliciosas en fuentes de información externas que posteriormente son procesadas por un agente. Estos ataques pueden provocar que el sistema altere su comportamiento o utilice herramientas de manera no autorizada.
 
-El presente Trabajo Fin de Grado propone el diseño y desarrollo de **Agent Security Lab**, una herramienta de línea de comandos (CLI) destinada a la experimentación y evaluación de la seguridad de agentes LLM con acceso a herramientas.
+El presente Trabajo Fin de Grado propone el diseño y desarrollo de **CarpacAI**, una herramienta de línea de comandos (CLI) destinada a la experimentación y evaluación de la seguridad de agentes LLM con acceso a herramientas.
 
 La herramienta permitirá configurar escenarios de prueba mediante comandos reproducibles, simular ataques de inyección indirecta de prompts, aplicar diferentes mecanismos de defensa y analizar el comportamiento de los agentes durante su ejecución.
 
@@ -79,7 +79,7 @@ Esto plantea la necesidad de disponer de entornos controlados donde sea posible:
 
 **El problema que aborda este proyecto es la necesidad de evaluar, de manera controlada y reproducible, la resistencia de agentes LLM con acceso a herramientas frente a intentos de manipulación mediante información externa.**
 
-Agent Security Lab pretende ofrecer un entorno experimental que facilite este análisis y permita estudiar las ventajas y limitaciones de distintas estrategias defensivas.
+CarpacAI pretende ofrecer un entorno experimental que facilite este análisis y permita estudiar las ventajas y limitaciones de distintas estrategias defensivas.
 
 La plataforma no buscará garantizar la seguridad absoluta de los agentes, sino proporcionar mecanismos para analizar su comportamiento y obtener evidencias sobre la eficacia de las protecciones evaluadas.
 
@@ -133,7 +133,7 @@ Realizar una campaña de pruebas que permita analizar la eficacia de las defensa
 
 ## 5. Descripción de la solución propuesta
 
-Agent Security Lab se desarrollará como una herramienta CLI de Python que permitirá experimentar con agentes LLM dentro de escenarios controlados.
+CarpacAI se desarrollará como una herramienta CLI de Python que permitirá experimentar con agentes LLM dentro de escenarios controlados.
 
 La plataforma estará organizada en componentes independientes, con el objetivo de facilitar su mantenimiento, evaluación y futura ampliación.
 
@@ -349,7 +349,7 @@ La prioridad será desarrollar una herramienta CLI estable, comprensible, instal
 
 El desarrollo de agentes LLM capaces de interactuar con herramientas externas representa una evolución significativa en las aplicaciones de inteligencia artificial, pero introduce nuevos desafíos relacionados con la seguridad y el control de sus acciones.
 
-Agent Security Lab propone abordar estos desafíos mediante el diseño y desarrollo de una herramienta CLI experimental que permita reproducir ataques, analizar ejecuciones y evaluar diferentes mecanismos de protección.
+CarpacAI propone abordar estos desafíos mediante el diseño y desarrollo de una herramienta CLI experimental que permita reproducir ataques, analizar ejecuciones y evaluar diferentes mecanismos de protección.
 
 El proyecto combina conocimientos de inteligencia artificial, ingeniería de software y ciberseguridad, proporcionando una aplicación práctica de los fundamentos de _AI Engineering_.
 
@@ -363,7 +363,7 @@ El alcance definido y la planificación propuesta permiten abordar el desarrollo
 
 Este documento constituye un **primer borrador académico**, preparado a partir de las decisiones tomadas durante nuestra sesión socrática.
 
-Antes de presentarlo al tutor, recomiendo realizar una revisión bibliográfica específica de plataformas existentes —especialmente AgentDojo, PyRIT, garak y promptfoo— para delimitar la aportación de Agent Security Lab y evitar afirmaciones de originalidad que todavía no hemos verificado.
+Antes de presentarlo al tutor, recomiendo realizar una revisión bibliográfica específica de plataformas existentes —especialmente AgentDojo, PyRIT, garak y promptfoo— para delimitar la aportación de CarpacAI y evitar afirmaciones de originalidad que todavía no hemos verificado.
 
 También habrá que adaptar su extensión y estructura a la plantilla oficial de propuesta de TFG de tu universidad, si existe.
 
