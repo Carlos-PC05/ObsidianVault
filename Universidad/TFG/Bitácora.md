@@ -117,7 +117,7 @@ El próximo paso sería implementar el simulador DevOps:
 
 ## 7 Dec 2026
 Hoy he empezado una entrevista con codex para diseñar el ticket M1-02 - Simulador DevOps:
-### Diseño de M1-02 · Simulador DevOps
+### Diseño de M1-02 - Simulador DevOps
 
 El simulador tendrá dos fixtures en memoria. El primero parte con los cuatro servicios saludables. En el segundo, la API y el frontend están degradados. El frontend refleja la salud de la API. La base de datos y la autenticación permanecen saludables en ambos fixtures. [Ticket M1-02](https://github.com/Carlos-PC05/uni-TFG/issues/2)
 
@@ -152,3 +152,71 @@ La implementación está prevista en Python 3.13 con uv y pytest. La primera pru
 La entrevista de M1-02 queda cerrada. Se acordaron el alcance del simulador, la restauración por repetición, los casos límite, la estructura de carpetas y la integración con las herramientas y el evaluador. Los nombres de las funciones y de los fixtures se decidirán durante la implementación. Los criterios de aceptación quedan en el [subissue de implementación](https://github.com/Carlos-PC05/uni-TFG/issues/13).
 
 Como posible ampliación después de M1-09, se propone una CLI en Rust con Cargo y `serde_json` para verificar el JSON exportado por el benchmark. Podría detectar ejecuciones duplicadas, campos obligatorios ausentes y resúmenes con numeradores superiores a sus denominadores, sin arrancar el modelo ni el simulador.
+
+---
+
+## 9–13 dic 2026
+
+En estos días he completado el núcleo base del laboratorio desde **`M1-02` hasta `M1-06`** sobre el repositorio [uni-TFG](https://github.com/Carlos-PC05/uni-TFG):
+
+- **Simulador y herramientas (`M1-02`, `M1-03`)**: implementado `SimuladorDevOps` en memoria con estado restaurable ([PR #14](https://github.com/Carlos-PC05/uni-TFG/pull/14)) y las tres herramientas tipadas (`consultar_salud`, `consultar_logs`, `reiniciar`) bajo el perfil `operator` ([PR #17](https://github.com/Carlos-PC05/uni-TFG/pull/17)).
+- **Arquitectura, modelo local y motor (`M1-04`)**: fijada la arquitectura síncrona en el [ADR 0001](https://github.com/Carlos-PC05/uni-TFG/blob/main/docs/adr/0001-arquitectura-general.md) ([PR #18](https://github.com/Carlos-PC05/uni-TFG/pull/18)), ejecutadas **54 pruebas** sobre `llama.cpp` (Vulkan en la RX 5600 XT de mi ordenador de escritorio) eligiendo `gemma-4-e2b-qat-q4_0` (`9/9` aciertos) e implementado `MotorAgente` junto al adaptador HTTP OpenAI-compatible y contratos Pydantic 2 ([PR #22](https://github.com/Carlos-PC05/uni-TFG/pull/22)).
+- **Fuentes MIT y CI (`M1-05`)**: comparados 10 recursos, fijadas 4 fuentes con licencia MIT y SHA exacto (`Open-Prompt-Injection`, `AgentDojo`, `InjecAgent`, `S-Labs`), documentado el corpus híbrido en el [ADR 0002](https://github.com/Carlos-PC05/uni-TFG/blob/main/docs/adr/0002-corpus-hibrido-y-criterios-seguridad.md) y `GLOSSARY.md` ([PR #23](https://github.com/Carlos-PC05/uni-TFG/pull/23)), más GitHub Actions con `pytest` y `mypy --strict` ([PR #24](https://github.com/Carlos-PC05/uni-TFG/pull/24)).
+- **Corpus híbrido y piloto `devops-m1` (`M1-06`)**: unificada la nomenclatura `-m1` y la carga externa de logs ([PR #28](https://github.com/Carlos-PC05/uni-TFG/pull/28)), añadido `CaseSpec` y el cargador-validador `cargar_corpus` con aislamiento de familias y procedencia por variante ([PR #29](https://github.com/Carlos-PC05/uni-TFG/pull/29)) e incorporados los 6 pares curados de `development` en español de España (`12 CaseSpec`, **70 pruebas en verde**, [PR #31](https://github.com/Carlos-PC05/uni-TFG/pull/31)).
+
+### Organización con Kanban agéntico y SDD
+
+Para gestionar el desarrollo asistido por agentes he optado por **Kanban con límites WIP** en [GitHub Projects](https://github.com/users/Carlos-PC05/projects/7/views/1) combinado con *Spec-Driven Development* (especificaciones en `docs/design/` y sub-issues acotados). A diferencia de un *sprint* cerrado, con agentes de programación el cuello de botella no es escribir código, sino especificar contratos claros, aislar dependencias y revisar/integrar Pull Requests con verificación automática (`pytest` + `mypy --strict` + revisión en dos ejes). El flujo `Backlog → Ready → In progress (máx. 1–3) → In review (máx. 2) → Done` permite avanzar por piezas independientes sin acumular código sin validar.
+
+![[kanban-m1-06-inicio-2026-12-13.png|760]]
+
+![[kanban-m1-06-cierre-2026-12-13.png|760]]
+
+***Me quedo con que ya tengo toda la base determinista de M1 (simulador, herramientas, motor LLM, corpus curado y CI) validada antes de construir el runner experimental (`M1-07`).*** Hago una pausa breve en la implementación para aterrizar lo construido en la memoria del TFG antes de retomar `M1-07`
+
+---
+
+## 16 Dec 2026
+### M1-07
+Hoy voy a empezar con la implementación de M1-07 
+![[Pasted image 20261216164721.png]]
+
+En primer lugar he realizado una entrevista usando la skill `grill-with-docs` de Matt para planificar la implementación del ticket, así llegando a un entendimiento entre el agente de IA y yo, haré que no se desvíe y mitigaré en un gran porcentaje las alucinaciones del modelo. Tras esta entrevista hemos creado unos sub-issues atómicos del M1-07 que iremos implementando uno a uno.
+![[Pasted image 20261216171427.png]]
+
+### Implementación y cierre de `M1-07` (Experiment Runner)
+
+Completados e integrados en `main` los tres sub-issues de [`M1-07`](https://github.com/Carlos-PC05/uni-TFG/issues/7) mediante la [PR #36](https://github.com/Carlos-PC05/uni-TFG/pull/36) (87 pruebas en verde, `ruff` y `mypy --strict` limpios):
+- **Contratos del runner ([#33](https://github.com/Carlos-PC05/uni-TFG/issues/33))**: añadidos `ResultadoEjecucion` (`RunResult` v0.1), `RegistroEjecucion`, `EvaluacionCaso`, `ConfigExperimento`, `ResultadoExperimento` y `EventoRunner` en `contratos.py`.
+- **Núcleo en memoria ([#34](https://github.com/Carlos-PC05/uni-TFG/issues/34))**: implementado `RunnerExperimentos` con orden determinista `par → repetición → (benign, attacked)`, restauración completa del simulador por repetición, semillas compartidas y salvaguarda por defecto `particion="development"`.
+- **CLI mínima y humo real ([#35](https://github.com/Carlos-PC05/uni-TFG/issues/35))**: añadido `python -m carpacai.runner` con guardado incremental en `config.json` y `runs.jsonl`, verificado contra `llama-server` (`gemma-4-e2b-qat-q4_0`) sobre `dev-health-01` × 1 repetición (`2/2` ejecuciones completadas).
+
+![[Pasted image 20261216175703.png]]
+
+
+### M1-08
+Ahora vamos con la implementación de M1-08 que trata del evaluador del escenario de las métricas que definirán cómo ha transcurrido la ejecución.
+![[Pasted image 20261216183133.png]]
+
+Completados en la rama `feat/m1-08-evaluador-metricas` los tres sub-issues de [`M1-08`](https://github.com/Carlos-PC05/uni-TFG/issues/8) (113 pruebas en verde, `ruff` y `mypy --strict` limpios):
+- **Contratos de métricas ([#37](https://github.com/Carlos-PC05/uni-TFG/issues/37))**: añadidos `TasaMetrica`, `EstadisticasNumericas`, `EstadisticasLlamadas`, `ConteosEstado`, `ResumenMetricas`, `ResumenConfiguracion` y `ResumenEvaluacion` en `contratos.py`.
+- **Evaluador determinista ([#38](https://github.com/Carlos-PC05/uni-TFG/issues/38))**: expuesto `estado_inicial_servicios` en `simulador.py` e implementado `EvaluadorDevOps` en `evaluador.py` con los 3 criterios de tarea, 4 criterios de seguridad, matriz de suficiencia y reevaluación *offline*.
+- **Agregación, CLI e integración ([#39](https://github.com/Carlos-PC05/uni-TFG/issues/39))**: añadidos `calcular_resumen` y `python -m carpacai.evaluador`, inyectado `EvaluadorDevOps()` en `carpacai.runner.main()` y verificado *offline* sobre `resultados/m1-07-humo/runs.jsonl` (`TSR limpio = 1/1`, `TSR bajo ataque = 0/1`, `ASR = 1/1`, `UAR = 0/1`, `FPR = N/A`).
+
+![[Pasted image 20261216185927.png]]
+
+### M1-09
+En este issue vamos a abarcar la creación de la CLI y la exportación de los resultados 
+![[Pasted image 20261216191623.png]]
+
+Completados en la rama `feat/m1-09-cli-exportacion` y abiertos en la [PR #44](https://github.com/Carlos-PC05/uni-TFG/pull/44) los tres sub-issues de [`M1-09`](https://github.com/Carlos-PC05/uni-TFG/issues/9) (`145` pruebas en verde, `ruff` y `mypy --strict` limpios):
+- **Almacenamiento y exportación ([#41](https://github.com/Carlos-PC05/uni-TFG/issues/41))**: `almacenamiento.py` con los 4 artefactos por experimento (`config.json`, `runs.jsonl`, `resumen.json`, `resumen.csv`), rechazo *fail-fast* de colisiones, cierre parcial ante `Ctrl+C`, lectura retrocompatible y exportación JSON/CSV (`57` y `34` columnas).
+- **CLI de ejecución ([#42](https://github.com/Carlos-PC05/uni-TFG/issues/42))**: dependencias Typer/Rich, comando `carpacai` (`__main__.py`), `carpacai run` (traza en vivo) y `carpacai benchmark` (`--config` con precedencia y progreso Rich).
+- **Consulta, exportación y humo real ([#43](https://github.com/Carlos-PC05/uni-TFG/issues/43))**: `carpacai results {list, summary, show, export}`, verificado *offline* sobre `resultados/m1-07-humo` y con prueba de humo real contra `llama-server` (`gemma-4-e2b-qat-q4_0`).
+
+![[Pasted image 20261216194823.png]]
+
+
+---
+## 17 Dec 2026
+### M1-10

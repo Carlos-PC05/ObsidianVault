@@ -16,14 +16,14 @@ type: skill-note
 
 ## 🎯 ¿Cuándo usarla?
 
-- **Invocación manual:** Debes pedirla explícitamente con `/retro` (`disable-model-invocation: true`).
+- **Invocación manual:** Debes pedirla explícitamente con `/retro`
 - **Sesión analizada:** Puedes indicar una sesión concreta. Si no lo haces, analiza la actual.
 
-| Situación | Skill recomendada |
-| :--- | :--- |
-| El agente perdió tiempo, cometió errores o carecía de información | `/retro` |
-| Quieres evaluar el código contra estándares y requisitos | [[code-review]] |
-| Vas a continuar el trabajo en otra sesión | [[handoff]] |
+| Situación                                                         | Skill recomendada |
+| :---------------------------------------------------------------- | :---------------- |
+| El agente perdió tiempo, cometió errores o carecía de información | [[retro]]         |
+| Quieres evaluar el código contra estándares y requisitos          | [[code-review]]   |
+| Vas a continuar el trabajo en otra sesión                         | [[handoff]]       |
 
 ---
 

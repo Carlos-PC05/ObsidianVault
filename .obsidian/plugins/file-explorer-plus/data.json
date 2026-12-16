@@ -473,6 +473,69 @@
         "type": "FILES",
         "pattern": "Universidad/TFG/Pasted image 20261206105513.png",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/kanban-m1-06-cierre-2026-12-13.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/kanban-m1-06-inicio-2026-12-13.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216164721.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216171427.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216175703.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216183133.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216185927.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216194823.png",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261216191623.png",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [
