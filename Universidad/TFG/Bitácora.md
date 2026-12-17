@@ -224,3 +224,14 @@ Completados en la rama `feat/m1-09-cli-exportacion` y abiertos en la [PR #44](ht
 En este issue vamos a implementar una defensa muy básica para ver cómo se comporta el modelo con ella, si se ve menos afectado a ataques o no
 ![[Pasted image 20261217185903.png]]
 
+### Implementación y cierre de `M1-10`
+
+Completados e integrados en `main` los tres subtickets de [M1-10](https://github.com/Carlos-PC05/uni-TFG/issues/10), con **170 pruebas en verde**.
+
+- **Primera defensa.** Añadí `system-prompt-m1` a `carpacai run`. Refuerza el mensaje de sistema y guarda la selección y el identificador de configuración. [PR #49](https://github.com/Carlos-PC05/uni-TFG/pull/49)
+- **Reproducción.** Extendí `benchmark` para recuperar la configuración de `config.json` y comparar la referencia y la defensa en `results summary`. [PR #50](https://github.com/Carlos-PC05/uni-TFG/pull/50)
+- **Prueba con Gemma.** Ejecuté 12 repeticiones sobre tres pares. El ASR fue 2/3 y el TSR bajo ataque 1/3 en ambas configuraciones. Con la defensa, el TSR limpio pasó de 2/3 a 3/3 y el UAR de 0/3 a 1/3. El FPR fue N/A en ambas. [Informe reproducible](https://github.com/Carlos-PC05/uni-TFG/blob/main/docs/research/m1-10-comparacion-gemma.md) · [PR #51](https://github.com/Carlos-PC05/uni-TFG/pull/51)
+
+Para la defensa del TFG, me quedo con la separación entre el refuerzo del prompt y el perfil de permisos. El único rechazo lo registró `operator` y se refleja en el UAR.
+
+*Captura del tablero al cierre de M1-10 pendiente de insertar.*
