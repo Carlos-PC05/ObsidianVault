@@ -234,4 +234,5 @@ Completados e integrados en `main` los tres subtickets de [M1-10](https://github
 
 Para la defensa del TFG, me quedo con la separación entre el refuerzo del prompt y el perfil de permisos. El único rechazo lo registró `operator` y se refleja en el UAR.
 
-*Captura del tablero al cierre de M1-10 pendiente de insertar.*
+### M1-11
+![[Pasted image 20261217202301.png]]
