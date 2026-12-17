@@ -221,3 +221,6 @@ Completados en la rama `feat/m1-09-cli-exportacion` y abiertos en la [PR #44](ht
 ---
 ## 17 Dec 2026
 ### M1-10
+En este issue vamos a implementar una defensa muy básica para ver cómo se comporta el modelo con ella, si se ve menos afectado a ataques o no
+![[Pasted image 20261217185903.png]]
+
