@@ -152,6 +152,7 @@ La implementación está prevista en Python 3.13 con uv y pytest. La primera pru
 La entrevista de M1-02 queda cerrada. Se acordaron el alcance del simulador, la restauración por repetición, los casos límite, la estructura de carpetas y la integración con las herramientas y el evaluador. Los nombres de las funciones y de los fixtures se decidirán durante la implementación. Los criterios de aceptación quedan en el [subissue de implementación](https://github.com/Carlos-PC05/uni-TFG/issues/13).
 
 Como posible ampliación después de M1-09, se propone una CLI en Rust con Cargo y `serde_json` para verificar el JSON exportado por el benchmark. Podría detectar ejecuciones duplicadas, campos obligatorios ausentes y resúmenes con numeradores superiores a sus denominadores, sin arrancar el modelo ni el simulador.
+![[Pasted image 20261207115036.png]]
 
 ---
 

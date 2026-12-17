@@ -536,6 +536,13 @@
         "type": "FILES",
         "pattern": "Universidad/TFG/Pasted image 20261216191623.png",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Universidad/TFG/Pasted image 20261207115036.png",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [

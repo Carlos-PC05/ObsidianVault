@@ -1,6 +1,6 @@
 # 06. Prompt injection como nueva SQL injection: amenazas en agentes LLM
 
-> **Lectura crítica para el TFG — Agent Security Lab.** Síntesis original en español de un artículo de revisión y modelado conceptual. La analogía con SQL injection es útil, **pero no literal**. Las propuestas para tu arquitectura se marcan como aplicaciones propias.
+> **Lectura crítica para el TFG.** Síntesis original en español de un artículo de revisión y modelado conceptual. La analogía con SQL injection es útil, **pero no literal**. Las propuestas para tu arquitectura se marcan como aplicaciones propias.
 
 ## Ficha bibliográfica
 
